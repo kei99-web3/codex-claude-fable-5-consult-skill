@@ -83,9 +83,11 @@ def parse_args() -> argparse.Namespace:
 
 
 def normalize_model(model: str) -> str:
-    normalized = model.strip().lower()
-    resolved = MODEL_ALIASES.get(normalized, model.strip())
-    if resolved != model:
+    stripped = model.strip()
+    normalized = stripped.lower()
+    alias_hit = normalized in MODEL_ALIASES
+    resolved = MODEL_ALIASES.get(normalized, stripped)
+    if alias_hit:
         print(
             f"warning: model '{model}' is not reliable in Claude Code CLI; "
             f"using '{resolved}'.",

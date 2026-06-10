@@ -20,6 +20,8 @@ It is designed for review-style work: strategy reviews, implementation reviews, 
 - Access to `claude-fable-5` in Claude Code CLI.
 - Python 3.9+ for the cross-platform script.
 
+This repository was verified with Claude Code CLI `2.1.152`. Claude CLI flags can change, so rerun the no-cost preflight after CLI upgrades.
+
 Claude model availability and pricing can change. Check Anthropic's current model and pricing docs before heavy use.
 
 ## Install
@@ -80,6 +82,8 @@ python scripts/invoke_fable5_consult.py \
   --allowed-tools Read \
   --max-budget-usd 1.00
 ```
+
+The script accepts the friendly `--allowed-tools` flag and forwards it to Claude Code CLI's `--allowedTools` option.
 
 Windows wrapper:
 

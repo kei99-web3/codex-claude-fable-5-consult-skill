@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude Fable 5 Consult"
+  short_description: "Reliable Fable 5 second opinions via CLI"
+  default_prompt: "Use $claude-fable-5-consult to ask Claude Fable 5 for a concise second opinion with cost limits and saved output."

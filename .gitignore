@@ -3,6 +3,7 @@
 *_response.md
 fable_response.json
 fable_response.md
+prompt_pack.txt
 .DS_Store
 __pycache__/
 *.py[cod]

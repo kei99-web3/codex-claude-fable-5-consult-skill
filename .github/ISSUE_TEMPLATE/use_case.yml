@@ -1,0 +1,21 @@
+name: Use case / prompt compression idea
+description: Share a workflow where Fable review or prompt packing helped.
+title: "[Use case]: "
+labels: ["use-case"]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What did you use it for?
+      description: Keep it public-safe. Do not include secrets or private data.
+    validations:
+      required: true
+  - type: textarea
+    id: prompt-pack
+    attributes:
+      label: Prompt packing pattern
+      description: Which files or summaries did you include, and what did you leave out?
+  - type: textarea
+    id: improvement
+    attributes:
+      label: What would make this easier?

@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a problem with the skill or helper scripts.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the command, expected result, and actual result.
+    validations:
+      required: true
+  - type: input
+    id: claude-version
+    attributes:
+      label: Claude Code CLI version
+      placeholder: "claude --version"
+  - type: input
+    id: os
+    attributes:
+      label: OS / shell
+      placeholder: "macOS zsh, Ubuntu bash, Windows PowerShell, etc."
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Do not paste API keys, tokens, .env contents, private prompts, or secrets.

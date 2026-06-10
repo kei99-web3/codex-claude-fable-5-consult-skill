@@ -1,6 +1,6 @@
 ---
 name: claude-fable-5-consult
-description: Use when Codex should ask Claude Fable 5 for a second opinion, strategy review, implementation review, risk review, or high-stakes reasoning pass through Claude Code CLI. Provides reliable prompt-file invocation, model-name normalization, UTF-8 handling, cost caps, saved outputs, and read-only safety defaults for Fable consultations.
+description: Use when Codex should ask Claude Fable 5 for a second opinion, strategy review, implementation review, risk review, launch review, or high-stakes reasoning pass through the user's own Claude Code CLI. Provides token-conscious prompt packing, reliable prompt-file invocation, model-name normalization, UTF-8 handling, cost caps, saved outputs, and read-only safety defaults for Fable consultations.
 ---
 
 # Claude Fable 5 Consult
@@ -13,9 +13,11 @@ Use this skill when a user asks Codex to ask Claude Fable 5, Fable, or another C
 - Prefer prompt files over direct command arguments. This avoids shell quoting, long prompt, and Japanese/Unicode encoding failures.
 - Set a cost cap for every real call with `--max-budget-usd`.
 - Use `--no-execute` for smoke tests. Tiny paid Fable calls can still create Claude Code prompt/cache overhead before visible output.
+- Use the prompt packer when context is large; Fable should receive a compact decision packet, not an unbounded workspace dump.
 - Keep Fable read-only unless the user explicitly asks otherwise. Codex should own file edits, implementation, tests, commits, and final judgment.
 - Do not send `.env` files, API keys, tokens, private keys, credentials, or other secrets.
 - For production systems, separate `review/recommendation` from `runtime change`; do not change live systems without the user's approval boundary.
+- This skill invokes the user's local `claude` CLI and account. It does not use the skill author's API key, subscription, server, or billing.
 
 ## Standard Workflow
 
@@ -70,6 +72,24 @@ python scripts/invoke_fable5_consult.py \
 ```
 
 Prefer compressed-context prompts over broad file access unless Fable truly needs source files.
+
+## Token-Conscious Prompt Pack
+
+When the user asks to save tokens or when the context has multiple files, build a compact prompt first:
+
+```bash
+python scripts/build_fable_prompt_pack.py \
+  --goal "Review this plan and recommend the next best action." \
+  --context-file ./README.md \
+  --context-file ./SKILL.md \
+  --out-file ./prompt_pack.txt \
+  --max-chars-total 12000 \
+  --max-chars-per-file 4000
+```
+
+Then invoke Fable with `--prompt-file ./prompt_pack.txt`.
+
+The packer strips excess whitespace, caps each file, marks truncation, and blocks obvious secret-like content. Codex still needs to choose the smallest useful file set.
 
 ## Prompt Pattern
 
